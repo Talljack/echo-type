@@ -183,6 +183,22 @@ export const COMMUNITY_RESOURCES: readonly CommunityResource[] = [
     access: 'external-link',
     sourceNote: 'Original TED talk hosted by TED; linked only.',
   },
+  {
+    id: 'lesson-replay-adult-english',
+    format: 'website',
+    title: 'Lesson Replay everyday English exercises',
+    titleZh: 'Lesson Replay 日常英语听说练习',
+    description: 'Short appointment and class-time listening exercises, slower playback, and a printable speaking activity for pairs.',
+    descriptionZh: '用预约和上课时间变更的短音频练习听力，可慢速播放，并提供可打印的双人口语练习。',
+    url: 'https://kapapps.com/lesson-replay/',
+    scenarios: [],
+    skills: ['listening', 'speaking'],
+    levels: ['A2', 'B1'],
+    language: 'en-US',
+    publisher: 'KAP Apps',
+    access: 'external-link',
+    sourceNote: 'Original KAP Apps activities, free to use on the publisher’s website; linked only.',
+  },
 ] as const;
 
 export const RESOURCE_FORMAT_LABELS: Record<ResourceFormat, { en: string; zh: string }> = {
