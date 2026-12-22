@@ -183,6 +183,22 @@ export const COMMUNITY_RESOURCES: readonly CommunityResource[] = [
     access: 'external-link',
     sourceNote: 'Original TED talk hosted by TED; linked only.',
   },
+  {
+    id: 'glotworld-english',
+    format: 'course',
+    title: 'Glotworld English lessons',
+    titleZh: 'Glotworld 英语课程',
+    description: 'Read everyday dialogues, try the exercises and reveal the answers in free lessons from A1 to B2.',
+    descriptionZh: '免费学习 A1 至 B2 级别的英语课程，阅读日常对话，先做练习，再查看答案。',
+    url: 'https://glotworld.com/english/',
+    scenarios: ['self-introduction', 'workplace'],
+    skills: ['reading', 'vocabulary', 'grammar'],
+    levels: ['A1', 'A2', 'B1', 'B2'],
+    language: 'en',
+    publisher: 'Glotworld',
+    access: 'external-link',
+    sourceNote: 'Glotworld offers these lessons without registration. An account is optional for saving progress.',
+  },
 ] as const;
 
 export const RESOURCE_FORMAT_LABELS: Record<ResourceFormat, { en: string; zh: string }> = {
