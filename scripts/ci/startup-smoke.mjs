@@ -66,7 +66,7 @@ export async function runSmoke(executable, args, options = {}) {
           const readyTarget =
             route === '/dashboard'
               ? page.getByTestId('daily-task-queue')
-              : page.getByRole('heading', { name: 'Learning materials', exact: true });
+              : page.getByRole('heading', { name: /^(Library|Learning materials)$/, level: 1 });
           await expect(readyTarget).toBeVisible({ timeout: 30000 });
           await expect
             .poll(async () => (await page.locator('main').innerText()).trim().length, {
