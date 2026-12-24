@@ -211,7 +211,9 @@ export function applyDailyEvidence(tasks: DailyTask[], evidence: DailyEvidence, 
   const used = new Set(tasks.flatMap((task) => task.evidenceIds ?? []));
   const priority = [...tasks].sort(
     (a, b) =>
-      Number(!!b.startedAt) - Number(!!a.startedAt) || Number(a.kind === 'course') - Number(b.kind === 'course'),
+      Number(!!b.startedAt) - Number(!!a.startedAt) ||
+      Number(b.kind === 'weak-spot') - Number(a.kind === 'weak-spot') ||
+      Number(a.kind === 'course') - Number(b.kind === 'course'),
   );
   const updated = priority.map((task) => {
     if (task.kind === 'settings' || task.superseded || ['completed', 'skipped', 'deferred'].includes(task.status))

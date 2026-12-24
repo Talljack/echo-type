@@ -201,5 +201,14 @@ describe('daily task planner', () => {
     );
     expect(passed[0].status).toBe('completed');
     expect(passed[0].evidenceIds).toEqual(['pronunciation:p-ok']);
+    // Targeted weak-spot takes priority over a generic pronunciation task for the same recording
+    const genericPron = { ...task('daily-pron', 'pronunciation'), href: '/pronunciation/practice', module: 'speak' as const };
+    const combined = applyDailyEvidence(
+      [genericPron, weak],
+      { pronunciation: [{ id: 'p-rec-2', soundId: 'th-voiceless', kind: 'recording', updatedAt: now }] },
+      now,
+    );
+    expect(combined.find((t) => t.id === 'weak-th')?.status).toBe('completed');
+    expect(combined.find((t) => t.id === 'daily-pron')?.status).toBe('pending');
   });
 });
