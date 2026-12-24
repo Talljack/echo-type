@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-15, ubuntu-latest]
+        os: [windows-latest, macos-15, ubuntu-24.04]
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       ECHOTYPE_LIVE_IMPORTS: ${{ inputs.live_imports && '1' || '0' }}
