@@ -45,7 +45,14 @@ jobs:
       matrix:
         include:
           - os: macos-latest
-            name: macOS
+            name: macOS (Apple Silicon)
+            target: aarch64-apple-darwin
+            arch: aarch64
+            bundles: app,dmg
+          - os: macos-15-intel
+            name: macOS (Intel)
+            target: x86_64-apple-darwin
+            arch: x64
             bundles: app,dmg
           - os: ubuntu-22.04
             name: Linux
@@ -78,7 +85,7 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin' || '' }}
+          targets: ${{ matrix.target || '' }}
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -173,16 +180,16 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           EXTRA_ARGS=""
-          if [ "$RUNNER_OS" = "macOS" ]; then
-            EXTRA_ARGS="--target aarch64-apple-darwin"
+          if [ -n "${{ matrix.target }}" ]; then
+            EXTRA_ARGS="--target ${{ matrix.target }}"
           fi
           pnpm tauri build --bundles ${{ matrix.bundles }} --verbose --config '{"build":{"beforeBuildCommand":""}}' $EXTRA_ARGS
 
       - name: Package macOS app as zip
         if: runner.os == 'macOS'
         run: |
-          APP_PATH="src-tauri/target/aarch64-apple-darwin/release/bundle/macos/EchoType.app"
-          ZIP_PATH="src-tauri/target/aarch64-apple-darwin/release/bundle/macos/EchoType_${{ steps.release_meta.outputs.version }}_aarch64.zip"
+          APP_PATH="src-tauri/target/${{ matrix.target }}/release/bundle/macos/EchoType.app"
+          ZIP_PATH="src-tauri/target/${{ matrix.target }}/release/bundle/macos/EchoType_${{ steps.release_meta.outputs.version }}_${{ matrix.arch }}.zip"
           ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "$ZIP_PATH"
 
       - name: Upload macOS assets
@@ -192,11 +199,16 @@ jobs:
         shell: bash
         run: |
           TAG="${{ steps.release_meta.outputs.tag_name }}"
-          DMG_PATH="$(find src-tauri/target/aarch64-apple-darwin/release/bundle/dmg -maxdepth 1 -name '*.dmg' -print -quit)"
-          ZIP_PATH="$(find src-tauri/target/aarch64-apple-darwin/release/bundle/macos -maxdepth 1 -name '*.zip' -print -quit)"
+          BUNDLE_DIR="src-tauri/target/${{ matrix.target }}/release/bundle"
+          DMG_PATH="$(find "$BUNDLE_DIR/dmg" -maxdepth 1 -name '*.dmg' -print -quit)"
+          ZIP_PATH="$(find "$BUNDLE_DIR/macos" -maxdepth 1 -name '*.zip' -print -quit)"
           gh release upload "$TAG" "$DMG_PATH" "$ZIP_PATH" --clobber
-          # Upload updater artifacts (.tar.gz and .sig files)
-          find src-tauri/target/aarch64-apple-darwin/release/bundle/macos -maxdepth 1 \( -name '*.tar.gz' -o -name '*.tar.gz.sig' \) -exec gh release upload "$TAG" {} --clobber \;
+          # Upload architecture-qualified updater artifacts (.tar.gz and .sig files) so arm64 and x64 do not collide
+          UPDATER_TAR="$BUNDLE_DIR/macos/EchoType_${{ matrix.arch }}.app.tar.gz"
+          UPDATER_SIG="$BUNDLE_DIR/macos/EchoType_${{ matrix.arch }}.app.tar.gz.sig"
+          cp "$BUNDLE_DIR/macos/EchoType.app.tar.gz" "$UPDATER_TAR"
+          cp "$BUNDLE_DIR/macos/EchoType.app.tar.gz.sig" "$UPDATER_SIG"
+          gh release upload "$TAG" "$UPDATER_TAR" "$UPDATER_SIG" --clobber
 
       - name: Upload Windows assets
         if: runner.os == 'Windows' && startsWith(github.ref, 'refs/tags/v')

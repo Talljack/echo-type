@@ -163,4 +163,43 @@ describe('daily task planner', () => {
     expect(remainingDailyMinutes([done, task('pending'), { ...done, id: 'yesterday', completedAt: now - 86400000, dateKey: '2026-09-11' }], date, 5)).toBe(2);
     expect(remainingDailyMinutes([done], date, 2)).toBe(0);
   });
+  it('completes a pronunciation weak-spot task when the target sound is recorded or passed', () => {
+    const weak: DailyTask = {
+      ...task('weak-th', 'weak-spot'),
+      sourceId: 'ws-th',
+      contentIds: ['th-voiceless'],
+      href: '/pronunciation/practice?sound=th-voiceless',
+      module: 'listen',
+      minutes: 3,
+    };
+    // Unrelated sound or wrong listening attempt does not complete it
+    expect(
+      applyDailyEvidence(
+        [weak],
+        {
+          pronunciation: [
+            { id: 'p-other', soundId: 'iy', kind: 'recording', updatedAt: now },
+            { id: 'p-wrong', soundId: 'th-voiceless', kind: 'listening', correct: false, updatedAt: now },
+          ],
+        },
+        now,
+      )[0].status,
+    ).toBe('pending');
+    // Recording the target sound completes the weak-spot task
+    const recorded = applyDailyEvidence(
+      [weak],
+      { pronunciation: [{ id: 'p-rec', soundId: 'th-voiceless', kind: 'recording', updatedAt: now }] },
+      now,
+    );
+    expect(recorded[0].status).toBe('completed');
+    expect(recorded[0].evidenceIds).toEqual(['pronunciation:p-rec']);
+    // Passing the minimal-pair listening quiz also completes it
+    const passed = applyDailyEvidence(
+      [weak],
+      { pronunciation: [{ id: 'p-ok', soundId: 'th-voiceless', kind: 'listening', correct: true, updatedAt: now }] },
+      now,
+    );
+    expect(passed[0].status).toBe('completed');
+    expect(passed[0].evidenceIds).toEqual(['pronunciation:p-ok']);
+  });
 });

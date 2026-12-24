@@ -1,4 +1,10 @@
 import { create } from 'zustand';
+import {
+  DEFAULT_OPENAI_TTS_MODEL as DEFAULT_OPENAI_SPEECH_MODEL,
+  isDeprecatedOpenAITTSModel,
+  isOfficialOpenAIBaseUrl,
+  resolveOpenAITTSVoice,
+} from '@/lib/openai-tts';
 
 const STORAGE_KEY = 'echotype_tts_settings';
 export const DEFAULT_EDGE_VOICE_ID = 'en-US-JennyNeural';
@@ -144,6 +150,23 @@ function normalizeSavedSettings(
     delete normalized.kokoroServerUrl;
   }
 
+  if (
+    normalized.openaiTtsModel &&
+    isDeprecatedOpenAITTSModel(normalized.openaiTtsModel) &&
+    isOfficialOpenAIBaseUrl(normalized.openaiTtsBaseUrl)
+  ) {
+    normalized.openaiTtsModel = DEFAULT_OPENAI_SPEECH_MODEL;
+  }
+
+  const effectiveModel = normalized.openaiTtsModel ?? DEFAULT_OPENAI_SPEECH_MODEL;
+  if (normalized.openaiTtsVoice) {
+    const resolvedVoice = resolveOpenAITTSVoice(normalized.openaiTtsVoice, effectiveModel);
+    if (resolvedVoice !== normalized.openaiTtsVoice) {
+      normalized.openaiTtsVoice = resolvedVoice;
+      normalized.openaiTtsVoiceLabel = 'Marin';
+    }
+  }
+
   return normalized;
 }
 
@@ -151,7 +174,7 @@ export const DEFAULT_GOOGLE_VOICE_NAME = 'en-US-Wavenet-F';
 export const DEFAULT_GOOGLE_VOICE_LABEL = 'Wavenet F';
 export const DEFAULT_GOOGLE_LANGUAGE_CODE = 'en-US';
 export const DEFAULT_OPENAI_TTS_BASE_URL = 'https://api.openai.com/v1';
-export const DEFAULT_OPENAI_TTS_MODEL = 'gpt-4o-mini-tts';
+export const DEFAULT_OPENAI_TTS_MODEL = DEFAULT_OPENAI_SPEECH_MODEL;
 export const DEFAULT_OPENAI_TTS_VOICE = 'marin';
 export const DEFAULT_OPENAI_TTS_VOICE_LABEL = 'Marin';
 

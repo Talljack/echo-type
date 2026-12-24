@@ -29,7 +29,7 @@ export interface DailyEvidence {
   favorites?: { id: string; updatedAt?: number; fsrsCard?: { last_review?: number } }[];
   records?: { id: string; contentId: string; module: string; fsrsCard?: { last_review?: number } }[];
   weakSpots?: { id: string; resolved: boolean; lastSeenAt: number }[];
-  pronunciation?: { id: string; updatedAt: number; kind: string }[];
+  pronunciation?: { id: string; soundId?: string; updatedAt: number; kind: string; correct?: boolean }[];
 }
 export function selectBudgetTasks(tasks: DailyTask[], minutes: number, now = Date.now()): DailyTask[] {
   tasks = tasks
@@ -320,6 +320,23 @@ export function applyDailyEvidence(tasks: DailyTask[], evidence: DailyEvidence, 
           fresh(time)
         )
           options.push({ id: `session:${session.id}`, time });
+      }
+      if (task.href.startsWith('/pronunciation')) {
+        for (const item of evidence.pronunciation ?? []) {
+          const matchesSound = !task.contentIds?.length || (!!item.soundId && task.contentIds.includes(item.soundId));
+          const qualifies =
+            ['recording', 'speechsuper'].includes(item.kind) || (item.kind === 'listening' && item.correct === true);
+          if (matchesSound && qualifies && fresh(item.updatedAt))
+            options.push({ id: `pronunciation:${item.id}`, time: item.updatedAt });
+        }
+        const resolvedSpot = evidence.weakSpots?.find(
+          (spot) => spot.id === task.sourceId && spot.resolved && fresh(spot.lastSeenAt),
+        );
+        if (resolvedSpot)
+          options.push({
+            id: `weak-spot:${resolvedSpot.id}:${resolvedSpot.lastSeenAt}`,
+            time: resolvedSpot.lastSeenAt,
+          });
       }
     }
     const match = options.sort((a, b) => a.time - b.time).find((item) => !used.has(item.id));

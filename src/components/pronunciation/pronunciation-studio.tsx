@@ -125,7 +125,7 @@ function StudioWorkspace() {
           sourceType: 'session',
           text: `${word} /${phoneme.phoneme}/`,
           reason: `SpeechSuper phoneme score: ${phoneme.score}`,
-          targetHref: `/pronunciation?sound=${encodeURIComponent(soundId)}`,
+          targetHref: `/pronunciation/practice?sound=${encodeURIComponent(soundId)}`,
           accuracy: phoneme.score,
         });
       }
@@ -199,7 +199,7 @@ function StudioWorkspace() {
           sourceType: 'session',
           text: pair.words.join(' / '),
           reason: 'Minimal-pair listening needs practice',
-          targetHref: `/pronunciation?sound=${pair.soundId}`,
+          targetHref: `/pronunciation/practice?sound=${encodeURIComponent(pair.soundId)}`,
         });
       else
         await resolveWeakSpot({
