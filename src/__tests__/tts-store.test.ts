@@ -38,7 +38,7 @@ const DEFAULT_STATE = {
   googleLanguageCode: 'en-US',
   openaiTtsApiKey: '',
   openaiTtsBaseUrl: 'https://api.openai.com/v1',
-  openaiTtsModel: 'gpt-4o-mini-tts',
+  openaiTtsModel: 'gpt-realtime-2.1-mini',
   openaiTtsVoice: 'marin',
   openaiTtsVoiceLabel: 'Marin',
   kokoroServerUrl: '',
@@ -73,7 +73,7 @@ describe('tts-store', () => {
     expect(state.googleVoiceLabel).toBe('Wavenet F');
     expect(state.googleLanguageCode).toBe('en-US');
     expect(state.openaiTtsBaseUrl).toBe('https://api.openai.com/v1');
-    expect(state.openaiTtsModel).toBe('gpt-4o-mini-tts');
+    expect(state.openaiTtsModel).toBe('gpt-realtime-2.1-mini');
     expect(state.openaiTtsVoice).toBe('marin');
     expect(state.edgeVoiceId).toBe('en-US-JennyNeural');
     expect(state.edgeVoiceName).toBe('Jenny');
@@ -291,5 +291,40 @@ describe('tts-store', () => {
     expect(state.fishModel).toBe('s1-mini');
     expect(state.fishVoiceId).toBe('voice-rt');
     expect(state.fishVoiceName).toBe('RoundTrip Voice');
+  });
+
+  it('migrates deprecated OpenAI TTS models on the official endpoint while preserving custom gateways', () => {
+    storage.set(
+      'echotype_tts_settings',
+      JSON.stringify({
+        voiceSource: 'openai',
+        openaiTtsBaseUrl: 'https://api.openai.com/v1',
+        openaiTtsModel: 'gpt-4o-mini-tts',
+        openaiTtsVoice: 'nova',
+        openaiTtsVoiceLabel: 'Nova',
+      }),
+    );
+
+    useTTSStore.getState().hydrate();
+    let state = useTTSStore.getState();
+    expect(state.openaiTtsModel).toBe('gpt-realtime-2.1-mini');
+    expect(state.openaiTtsVoice).toBe('marin');
+    expect(state.openaiTtsVoiceLabel).toBe('Marin');
+
+    storage.set(
+      'echotype_tts_settings',
+      JSON.stringify({
+        voiceSource: 'openai',
+        openaiTtsBaseUrl: 'https://gateway.example/v1',
+        openaiTtsModel: 'gpt-4o-mini-tts',
+        openaiTtsVoice: 'nova',
+        openaiTtsVoiceLabel: 'Nova',
+      }),
+    );
+    useTTSStore.setState({ ...DEFAULT_STATE, hydrated: false });
+    useTTSStore.getState().hydrate();
+    state = useTTSStore.getState();
+    expect(state.openaiTtsModel).toBe('gpt-4o-mini-tts');
+    expect(state.openaiTtsVoice).toBe('nova');
   });
 });

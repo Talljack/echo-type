@@ -1,8 +1,8 @@
 // Keep this list aligned with release-desktop.yml's actual build targets.
-// The macOS job builds ARM only: never advertise that binary to Intel Macs.
 export function selectUpdaterAssets(assets, version) {
   const names = {
-    'darwin-aarch64': 'EchoType.app.tar.gz',
+    'darwin-aarch64': 'EchoType_aarch64.app.tar.gz',
+    'darwin-x86_64': 'EchoType_x64.app.tar.gz',
     'linux-x86_64': `EchoType_${version}_amd64.AppImage`,
     'windows-x86_64': `EchoType_${version}_x64-setup.exe`,
   };

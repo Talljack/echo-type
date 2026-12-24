@@ -190,6 +190,14 @@ export function PronunciationLearning() {
               ? `${loading ? t('Loading audio', '正在加载音频') : t('Playing', '正在播放')} ${playing}`
               : t('Listen once, then say it out loud.', '先听一遍，再试着发出来。')}
           </div>
+          {sound.inVowelContext && (
+            <p className="mt-3 rounded-xl border border-brand-line/60 bg-surface/80 px-3 py-2 text-xs leading-5 text-ink-2">
+              {t(
+                'IPA consonant clip: recorded with a surrounding vowel (e.g. [aba]) so the consonant is audible. Listen to the example words below for natural English word pronunciation.',
+                '国际音标辅音示范会在前后带元音（如 [aba]）以听清辅音本身；如需自然单词读音，请点击下方例词试听。',
+              )}
+            </p>
+          )}
           {error && (
             <p role="alert" className="mt-2 text-sm text-danger">
               {t('Audio could not play. Tap Play sound to try again.', '音频未能播放，请点击“播放音标”重试。')}
@@ -258,18 +266,7 @@ export function PronunciationLearning() {
               'Human recordings, available offline. British reference; speakers may vary.',
               '内置真人录音，可离线播放。英式音标参考，不同说话者会略有差异。',
             )}
-            {sound.inVowelContext && (
-              <span className="mt-1 block">
-                {t(
-                  'This recording demonstrates the consonant with surrounding vowels. Focus on the consonant.',
-                  '此录音在元音环境中示范辅音，跟读时请关注辅音本身。',
-                )}
-              </span>
-            )}
-            <Link
-              href="/pronunciation/sources"
-              className="mt-2 inline-block text-brand-ink underline underline-offset-2"
-            >
+            <Link href="/pronunciation/sources" className="mt-2 block text-brand-ink underline underline-offset-2">
               {t('Audio sources & credits', '音频来源与署名')}
             </Link>
           </p>

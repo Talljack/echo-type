@@ -156,14 +156,17 @@ export function DailyTaskQueue({ reviewOnly = false }: { reviewOnly?: boolean })
     );
     candidates.push(...buildTextCourseTasks(ordered, state.attempts, now));
     const weak = data.weakSpots[0];
-    if (weak)
+    if (weak) {
+      const targetHref = weak.targetHref.startsWith('/pronunciation?')
+        ? weak.targetHref.replace('/pronunciation?', '/pronunciation/practice?')
+        : weak.targetHref;
       candidates.push(
-        make('weak-spot', weak.id, weak.text, 'Retry a recent difficulty', '重练最近的薄弱项', weak.targetHref, 3, {
+        make('weak-spot', weak.id, weak.text, 'Retry a recent difficulty', '重练最近的薄弱项', targetHref, 3, {
           contentIds: [weak.sourceId],
           module: weak.module,
         }),
       );
-    else
+    } else
       candidates.push(
         make(
           'pronunciation',
@@ -171,7 +174,7 @@ export function DailyTaskQueue({ reviewOnly = false }: { reviewOnly?: boolean })
           'Practice a sound',
           'Record a sound and listen back',
           '录制一个音标并回听',
-          '/pronunciation',
+          '/pronunciation/practice',
           3,
           { titleZh: '练习一个音标', module: 'speak' },
         ),
