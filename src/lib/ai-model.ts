@@ -106,7 +106,10 @@ export function resolveModel({ providerId, modelId, apiKey, baseUrl, apiPath }: 
     case 'cohere':
       return createCohere({ apiKey })(effectiveModelId);
     case 'perplexity':
-      return createPerplexity({ apiKey })(effectiveModelId);
+      return createPerplexity({
+        apiKey,
+        headers: { 'X-Pplx-Integration': 'echo-type' },
+      })(effectiveModelId);
     case 'togetherai':
       return createTogetherAI({ apiKey })(effectiveModelId);
     case 'deepinfra':
