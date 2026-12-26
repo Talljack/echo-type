@@ -1,0 +1,24 @@
+# KeyBox zero-plaintext project config for echo-type
+# Safe to commit to Git — contains only KeyBox vault references, never raw secrets.
+# First time on this machine: run `kb trust` once, then `kb run [--env prod] -- <your command>`.
+
+[env]
+GROQ_API_KEY = "echo-type/default.groq_api_key"
+NEXT_PUBLIC_KOKORO_SERVER_URL = "echo-type/default.next_public_kokoro_server_url"
+NEXT_PUBLIC_OPENAI_CLIENT_ID = "echo-type/default.next_public_openai_client_id"
+NEXT_PUBLIC_SUPABASE_ANON_KEY = "echo-type/default.next_public_supabase_anon_key"
+NEXT_PUBLIC_SUPABASE_URL = "echo-type/default.next_public_supabase_url"
+UPSTASH_REDIS_REST_TOKEN = "echo-type/default.upstash_redis_rest_token"
+UPSTASH_REDIS_REST_URL = "echo-type/default.upstash_redis_rest_url"
+ZAI_API_KEY = "echo-type/default.zai_api_key"
+
+[env.prod]
+GOOGLE_API_KEY = "echo-type/prod.google_api_key"
+GROQ_API_KEY = "echo-type/prod.groq_api_key"
+NEXT_PUBLIC_KOKORO_SERVER_URL = "echo-type/prod.next_public_kokoro_server_url"
+NEXT_PUBLIC_OPENAI_CLIENT_ID = "echo-type/prod.next_public_openai_client_id"
+NEXT_PUBLIC_SUPABASE_ANON_KEY = "echo-type/prod.next_public_supabase_anon_key"
+NEXT_PUBLIC_SUPABASE_URL = "echo-type/prod.next_public_supabase_url"
+UPSTASH_REDIS_REST_TOKEN = "echo-type/prod.upstash_redis_rest_token"
+UPSTASH_REDIS_REST_URL = "echo-type/prod.upstash_redis_rest_url"
+ZAI_API_KEY = "echo-type/prod.zai_api_key"
