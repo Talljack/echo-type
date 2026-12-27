@@ -183,6 +183,22 @@ export const COMMUNITY_RESOURCES: readonly CommunityResource[] = [
     access: 'external-link',
     sourceNote: 'Original TED talk hosted by TED; linked only.',
   },
+  {
+    id: 'echonative-listening-test',
+    format: 'website',
+    title: 'EchoNative English Listening Test',
+    titleZh: 'EchoNative 英语听力与听写练习',
+    description: 'Listen to ten short sentences, replay difficult passages and check your dictation against the answers. A printable worksheet is available.',
+    descriptionZh: '听十个英语短句，反复播放没听清的部分，再对照答案检查听写。另附可打印练习纸。',
+    url: 'https://echonative.com/listening-test',
+    scenarios: [],
+    skills: ['listening', 'writing'],
+    levels: ['A2', 'B1'],
+    language: 'en',
+    publisher: 'EchoNative',
+    access: 'external-link',
+    sourceNote: 'Free browser exercise hosted by EchoNative. No account or app is required. Linked only.',
+  },
 ] as const;
 
 export const RESOURCE_FORMAT_LABELS: Record<ResourceFormat, { en: string; zh: string }> = {
