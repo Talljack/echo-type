@@ -183,6 +183,22 @@ export const COMMUNITY_RESOURCES: readonly CommunityResource[] = [
     access: 'external-link',
     sourceNote: 'Original TED talk hosted by TED; linked only.',
   },
+  {
+    id: 'lingoapply-toefl-lessons',
+    format: 'website',
+    title: 'LingoApply: TOEFL practice lessons',
+    titleZh: 'LingoApply 托福备考课程',
+    description: 'Study worked examples for all four TOEFL skills in English or Persian. All 20 lessons are free to read without an account.',
+    descriptionZh: '通过带解析的例题练习托福听、说、读、写四项技能。20 节课均可免费阅读，无需注册，提供英语和波斯语两种版本。',
+    url: 'https://lingoapply.com/en/lessons/',
+    scenarios: [],
+    skills: ['reading', 'listening', 'speaking', 'writing'],
+    levels: ['B1', 'B2', 'C1'],
+    language: 'en',
+    publisher: 'LingoApply',
+    access: 'external-link',
+    sourceNote: 'Links to the publisher’s free lessons. Additional practice sets beyond the free allowance are paid.',
+  },
 ] as const;
 
 export const RESOURCE_FORMAT_LABELS: Record<ResourceFormat, { en: string; zh: string }> = {
