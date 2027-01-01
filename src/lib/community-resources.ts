@@ -183,6 +183,22 @@ export const COMMUNITY_RESOURCES: readonly CommunityResource[] = [
     access: 'external-link',
     sourceNote: 'Original TED talk hosted by TED; linked only.',
   },
+  {
+    id: 'zorti-daily-english-challenge',
+    format: 'website',
+    title: 'Zorti – Daily English Challenge',
+    titleZh: 'Zorti 每日英语挑战',
+    description: 'Five free English questions each day with answer explanations. Play in the browser without signing up; an optional account saves progress.',
+    descriptionZh: '每天五道免费英语练习题，附答案解析。无需注册即可在浏览器中练习，也可选择创建账户保存进度。',
+    url: 'https://zorti.pages.dev/',
+    scenarios: [],
+    skills: ['vocabulary', 'grammar'],
+    levels: ['A2', 'B1'],
+    language: 'en',
+    publisher: 'Zorti English',
+    access: 'external-link',
+    sourceNote: 'We develop Zorti English. Free to play; account optional. Availability may vary by region. Link only, no copied materials.',
+  },
 ] as const;
 
 export const RESOURCE_FORMAT_LABELS: Record<ResourceFormat, { en: string; zh: string }> = {
